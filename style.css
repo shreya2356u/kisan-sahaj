@@ -37,3 +37,14 @@ button.danger { background: #c62828; color: #fff; border: none; }
 #qrcode { display: flex; justify-content: center; margin: 10px auto; }
 #qrcode img, #qrcode canvas { border: 6px solid #fff; border-radius: 8px; }
 #alertLog { text-align: left; line-height: 1.6; color: #b71c1c; }
+body { font-family:'Poppins','Segoe UI',Arial,sans-serif; background:linear-gradient(180deg,#eef7e8,#f9fbf4); }
+.hero { background:linear-gradient(rgba(20,70,25,.72),rgba(27,94,32,.55)),url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1600&q=80') center/cover; padding:64px 16px 48px; text-shadow:0 2px 12px rgba(0,0,0,.35); }
+.hero h1 { font-size:3.1rem; }
+.stat { backdrop-filter:blur(8px); box-shadow:0 10px 24px rgba(0,0,0,.22); }
+main { margin-top:-26px; position:relative; }
+.card { border-radius:20px; padding:28px; box-shadow:0 16px 36px rgba(27,94,32,.16); border-top:5px solid #66bb6a; transition:.25s; }
+.card:hover { transform:translateY(-3px); box-shadow:0 22px 44px rgba(27,94,32,.22); }
+.card h2 { font-size:1.45rem; }
+input,select { border-radius:11px; padding:13px; background:#fbfef9; }
+button { border-radius:11px; padding:13px 18px; }
+.dash-stat { background:linear-gradient(145deg,#f1f8e9,#e3f2d8); border:1px solid #c8e6c9; }
