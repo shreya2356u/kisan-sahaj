@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisan Sahaj - Smart Subsidy & Supplement Distribution</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>🌾 Kisan Sahaj</h1>
+<p>Smart Subsidy &amp; Supplement Distribution System</p>
+<p class="stock">Live stock available: <strong id="stock">1000</strong> kg</p>
+</header>
+<main>
+<section class="card">
+<h2>Book your supplement</h2>
+<label>Farmer ID (one booking per ID)
+<input id="farmerId" placeholder="e.g. FARMER-101" required>
+</label>
+<label>Land size (acres)
+<input id="land" type="number" min="0.1" step="0.1" value="2">
+</label>
+<label>Crop type
+<select id="crop">
+<option value="wheat">Wheat</option>
+<option value="rice">Rice</option>
+<option value="maize">Maize</option>
+<option value="cotton">Cotton</option>
+<option value="vegetables">Vegetables</option>
+</select>
+</label>
+<label>Season
+<select id="season">
+<option value="kharif">Kharif</option>
+<option value="rabi">Rabi</option>
+<option value="zaid">Zaid</option>
+</select>
+</label>
+<label>Pickup slot
+<select id="slot">
+<option>09:00 - 11:00</option>
+<option>11:00 - 13:00</option>
+<option>14:00 - 16:00</option>
+<option>16:00 - 18:00</option>
+</select>
+</label>
+<button id="calcBtn">Calculate required quantity</button>
+<button id="bookBtn">Book slot</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>How it works</h2>
+<ol>
+<li>Required quantity is calculated from land size, crop type and season.</li>
+<li>If stock is limited, allocation is proportional so every farmer gets a fair share.</li>
+<li>Each booking gets a unique verification code (QR-code concept) checked at pickup.</li>
+<li>Anti-fraud: one booking per Farmer ID and a live stock counter.</li>
+</ol>
+<h3>Verify at pickup</h3>
+<input id="verifyCode" placeholder="Enter booking code">
+<button id="verifyBtn">Verify code</button>
+<p id="verifyResult"></p>
+</section>
+</main>
+<footer>Made by Shreya Mohanty</footer>
+<script src="script.js"></script>
+</body>
+</html>
