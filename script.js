@@ -185,3 +185,46 @@ const greetings = { ta:'வணக்கம் விவசாயி நண்ப
 Object.keys(greetings).forEach(code => { chatAnswers[code] = Object.assign({}, chatAnswers.hi, { hello: greetings[code] }); });
 const langSelectEl = document.getElementById('langSelect');
 [['ta','தமிழ்'],['te','తెలుగు'],['mr','मराठी'],['gu','ગુજરાતી'],['pa','ਪੰਜਾਬੀ'],['kn','ಕನ್ನಡ'],['ml','മലയാളം'],['or','ଓଡ଼ିଆ'],['as','অসমীয়া'],['ur','اردو']].forEach(([value,label]) => { const o=document.createElement('option'); o.value=value; o.textContent=label; langSelectEl.appendChild(o); });
+
+// Voice assistant - speak question and listen to answer
+const speechLang = { en:'en-IN', hi:'hi-IN', bn:'bn-IN', hinglish:'hi-IN', ta:'ta-IN', te:'te-IN', mr:'mr-IN', gu:'gu-IN', pa:'pa-IN', kn:'kn-IN', ml:'ml-IN', or:'or-IN', as:'as-IN', ur:'ur-IN' };
+let speakerOn = false;
+const micBtn = document.createElement('button'); micBtn.type='button'; micBtn.textContent='🎤'; micBtn.title='Speak your question';
+const speakerBtn = document.createElement('button'); speakerBtn.type='button'; speakerBtn.textContent='🔇'; speakerBtn.title='Listen to answer'; speakerBtn.style.cssText='float:right;background:rgba(255,255,255,.25);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;';
+document.querySelector('.chat-head').appendChild(speakerBtn);
+document.getElementById('chatForm').insertBefore(micBtn, document.getElementById('chatInput'));
+function speakText(text) {
+  if (!('speechSynthesis' in window)) { addChat('Sorry, voice is not supported in this browser. Please read the answer.','bot'); return; }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = speechLang[currentLang] || 'en-IN'; utterance.rate = 0.95;
+  speechSynthesis.speak(utterance);
+}
+speakerBtn.addEventListener('click', () => {
+  speakerOn = !speakerOn; speakerBtn.textContent = speakerOn ? '🔊' : '🔇';
+  if (speakerOn) {
+    const bots = document.querySelectorAll('.chat-msg.bot');
+    speakText(bots.length ? bots[bots.length-1].textContent : chatAnswers[currentLang].hello);
+  } else if ('speechSynthesis' in window) speechSynthesis.cancel();
+});
+// speak new bot answers when speaker is on
+new MutationObserver(mutations => {
+  if (!speakerOn) return;
+  mutations.forEach(m => m.addedNodes.forEach(node => { if (node.classList && node.classList.contains('bot')) speakText(node.textContent); }));
+}).observe(document.getElementById('chatBody'), { childList:true });
+micBtn.addEventListener('click', () => {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) { addChat('Sorry, voice input is not supported in this browser. Please type your question. / इस ब्राउज़र में आवाज़ से पूछना उपलब्ध नहीं है।','bot'); return; }
+  const recognition = new Recognition();
+  recognition.lang = speechLang[currentLang] || 'en-IN';
+  recognition.interimResults = false;
+  micBtn.textContent = '🔴';
+  recognition.onresult = event => {
+    const spoken = event.results[0][0].transcript;
+    document.getElementById('chatInput').value = spoken;
+    document.getElementById('chatForm').requestSubmit();
+  };
+  recognition.onerror = () => addChat('Could not hear clearly. Please try again or type your question.','bot');
+  recognition.onend = () => { micBtn.textContent = '🎤'; };
+  recognition.start();
+});
