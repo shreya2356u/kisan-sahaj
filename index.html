@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kisan Sahaj - Smart Subsidy & Supplement Distribution</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
 <header class="hero">
@@ -28,21 +29,40 @@
 <label>Pickup slot
 <select id="slot"><option>09:00 - 11:00</option><option>11:00 - 13:00</option><option>14:00 - 16:00</option><option>16:00 - 18:00</option></select></label>
 <button id="calcBtn">🧮 Calculate required quantity</button>
-<button id="bookBtn" class="primary">✅ Book slot</button>
+<button id="bookBtn" class="primary">✅ Book &amp; generate QR</button>
 <div id="result" aria-live="polite"></div>
 </section>
 <section class="card">
-<h2>ℹ️ How it works</h2>
-<ol>
-<li>Required quantity is calculated from land size, crop type and season.</li>
-<li>If stock is limited, allocation is proportional so every farmer gets a fair share.</li>
-<li>Each booking gets a unique verification code (QR-code concept) checked at pickup.</li>
-<li>Anti-fraud: one booking per Farmer ID, live stock counter, codes cannot be reused.</li>
-</ol>
-<h3>🔍 Verify at pickup</h3>
-<input id="verifyCode" placeholder="Enter booking code">
-<button id="verifyBtn">Verify code</button>
+<h2>📷 Ration pickup point</h2>
+<p>Staff scans the farmer's QR code, or enters the booking code / pastes the QR content here. The farmer gets exactly the quantity written in the QR.</p>
+<input id="verifyCode" placeholder="Scan / enter booking code or QR content">
+<button id="verifyBtn" class="primary">Verify QR &amp; give ration</button>
 <p id="verifyResult"></p>
+<h3>ℹ️ How it works</h3>
+<ol>
+<li>Quantity is calculated from land size, crop type and season.</li>
+<li>A real QR code is generated with farmer ID, quantity, crop, season, slot and booking code.</li>
+<li>At pickup, staff scans the QR and gives exactly that quantity. The code works only once.</li>
+<li>Headquarter dashboard below watches stock. If extra stock goes out without QR, a red alert is shown.</li>
+</ol>
+</section>
+<section class="card dashboard">
+<h2>🏢 Headquarter / Admin dashboard</h2>
+<div class="dash-grid">
+<div class="dash-stat"><small>Total stock received</small><strong><span id="dashReceived">1000</span> kg</strong></div>
+<div class="dash-stat"><small>Total booked</small><strong><span id="dashBooked">0</span> kg</strong></div>
+<div class="dash-stat"><small>Collected via QR</small><strong><span id="dashCollected">0</span> kg</strong></div>
+<div class="dash-stat"><small>Remaining stock</small><strong><span id="dashRemaining">1000</span> kg</strong></div>
+<div class="dash-stat"><small>Stock gone out (total)</small><strong><span id="dashOut">0</span> kg</strong></div>
+<div class="dash-stat"><small>Mismatch (out − QR collected)</small><strong><span id="dashMismatch">0</span> kg</strong></div>
+</div>
+<div id="alertBox" class="alert ok">✅ No mismatch. Stock is matching with QR collection.</div>
+<h3>🧪 Demo: record distribution without QR</h3>
+<p>For demo only — this simulates extra ration given without scanning any QR, to show how headquarter catches black-market leakage.</p>
+<label>Extra quantity given without QR (kg)<input id="extraKg" type="number" min="1" step="1" value="50"></label>
+<button id="extraBtn" class="danger">Record distribution without QR</button>
+<h3>🚨 Alert log</h3>
+<ul id="alertLog"><li>No alerts yet.</li></ul>
 </section>
 </main>
 <footer>Made with ❤️ by Shreya Mohanty</footer>
