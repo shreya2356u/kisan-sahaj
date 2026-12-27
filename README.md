@@ -39,3 +39,11 @@ Live demo: https://shreya2356u.github.io/kisan-sahaj/
 I want to add real QR code scanning, farmer login and SMS confirmation in future.
 
 Made by Shreya Mohanty
+
+## QR code and headquarter dashboard (new update)
+
+Now when a farmer books, a real QR code is generated for his booking. Inside the QR there is farmer ID, quantity in kg, crop, season, slot and booking code. At the ration pickup point, staff scans this QR (or enters the code) and the farmer gets exactly that much quantity only. The same QR cannot be used again.
+
+I also added a headquarter/admin dashboard. It shows total stock received, total booked, total collected through QR, remaining stock and mismatch. If some stock goes out without QR scanning, then stock out will become more than QR collected quantity. In that case a red alert comes on dashboard that extra amount may have gone in black market, and headquarter can see it. There is also an alert log with time.
+
+For demo I gave a button "Record distribution without QR" so we can test this alert.
