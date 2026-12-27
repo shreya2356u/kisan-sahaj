@@ -1,64 +1,41 @@
-# 🌾 Kisan Sahaj — Smart Subsidy & Supplement Distribution System
+# Kisan Sahaj
 
-A web application that helps distribute government subsidies and agricultural supplements to farmers **fairly, transparently and without fraud**.
+This is my project for smart subsidy and supplement distribution for farmers. I made this because in villages, distribution of fertiliser and supplements is mostly manual. Farmers have to stand in long lines and sometimes the stock finishes before everyone gets their share. So I tried to make a small system for this problem.
 
-## 📌 Problem
+## What it does
 
-Manual distribution of fertilisers and supplements often leads to long queues, unequal allocation, duplicate claims and no way to verify who collected what.
+- The farmer enters his Farmer ID, land size, crop type and season.
+- The system calculates how much supplement he needs (in kg).
+- He can book a pickup slot, so everyone does not come at the same time.
+- If the stock is less, then the quantity is divided proportionally so that everyone gets a fair share.
+- After booking, a code is generated. At the time of pickup this code is checked (like QR code verification).
+- One Farmer ID can book only once, so duplicate booking is not possible.
+- The available stock is shown on the page and it updates after every booking.
 
-## ✨ Features
+## How I calculated the quantity
 
-- **Smart quantity calculation** — required supplement (kg) is calculated from land size, crop type and season.
-- **Slot booking** — farmers choose a pickup time slot, avoiding crowds.
-- **Proportional allocation** — when stock is limited, every farmer receives a fair share proportional to their need.
-- **QR-code verification concept** — each booking receives a unique verification code, checked at pickup and marked as collected so it cannot be reused.
-- **Anti-fraud checks** — one booking per Farmer ID and a live stock counter that updates with every booking.
-- **Professional UI** — gradient hero with live stats (stock, farmers booked, slots), cards, toast notifications and a QR-style code box. Fully responsive.
+Quantity = land size (in acres) x rate for the crop x season factor
 
-## 🧮 How the calculation works
+For example, for wheat I took 50 kg per acre, rice 60 kg, maize 45 kg, cotton 40 kg and vegetables 35 kg. For season, kharif is 1.1, rabi is 1.0 and zaid is 0.9.
 
-```
-Required quantity (kg) = Land size (acres) x Crop rate (kg/acre) x Season factor
-```
+## Tech used
 
-| Crop | Rate (kg/acre) |
-|---|---|
-| Wheat | 50 |
-| Rice | 60 |
-| Maize | 45 |
-| Cotton | 40 |
-| Vegetables | 35 |
+HTML, CSS and JavaScript for the website. In my original project I had planned Snowflake for storing the data and Cloudinary for images/documents.
 
-Season factor: Kharif = 1.1, Rabi = 1.0, Zaid = 0.9.
+## How to run
 
-## 🛠️ Tech Stack
+Just open `index.html` in the browser. Nothing to install.
 
-- **Frontend:** HTML, CSS, JavaScript
-- **Original project stack:** Snowflake (data warehouse) and Cloudinary (media management) were part of the original design for storing farmer/distribution data and document images.
+Live demo: https://shreya2356u.github.io/kisan-sahaj/
 
-## ▶️ How to Run
+## Files
 
-1. Clone this repository.
-2. Open `index.html` in any web browser. No installation is needed.
-3. Enter a Farmer ID, land size, crop, season and slot, then click **Calculate** or **Book slot**.
+- `index.html` - main page
+- `style.css` - design of the page
+- `script.js` - booking and calculation logic
 
-## 📁 Project Structure
+## Future work
 
-```
-kisan-sahaj/
-├── index.html   # Page structure
-├── style.css    # Styling (gradient hero, cards, toast, QR box)
-├── script.js    # Calculation, booking, allocation, verification logic
-└── README.md
-```
+I want to add real QR code scanning, farmer login and SMS confirmation in future.
 
-## 🚀 Future Scope
-
-- Real QR-code generation and scanning
-- Farmer login with Aadhaar-based verification
-- Admin dashboard with distribution reports
-- SMS notifications for booking confirmation
-
-## 👩‍💻 Author
-
-**Shreya Mohanty** — B.Tech CSE (AI & ML) Student
+Made by Shreya Mohanty
