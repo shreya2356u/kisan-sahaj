@@ -124,3 +124,46 @@ document.getElementById('extraBtn').addEventListener('click', () => {
 });
 
 updateDashboard();
+
+// Language selector - English, Hindi, Bengali, Hinglish
+let currentLang = 'en';
+const translations = {
+  hi: { 'Smart Subsidy & Supplement Distribution System':'स्मार्ट सब्सिडी और पूरक वितरण प्रणाली','📝 Book your supplement':'📝 अपना पूरक बुक करें','Farmer ID (one booking per ID)':'किसान ID (एक ID पर एक बुकिंग)','Land size (acres)':'जमीन का आकार (एकड़)','Crop type':'फसल का प्रकार','Season':'मौसम','Pickup slot':'लेने का समय','🧮 Calculate required quantity':'🧮 आवश्यक मात्रा निकालें','✅ Book & generate QR':'✅ बुक करें और QR बनाएं','📷 Ration pickup point':'📷 राशन लेने का स्थान','Verify QR & give ration':'QR जांचें और राशन दें','🏢 Headquarter / Admin dashboard':'🏢 मुख्यालय / एडमिन डैशबोर्ड' },
+  bn: { 'Smart Subsidy & Supplement Distribution System':'স্মার্ট ভর্তুকি ও সম্পূরক বিতরণ ব্যবস্থা','📝 Book your supplement':'📝 আপনার সম্পূরক বুক করুন','Farmer ID (one booking per ID)':'কৃষক ID (এক ID-তে এক বুকিং)','Land size (acres)':'জমির পরিমাণ (একর)','Crop type':'ফসলের ধরন','Season':'মরসুম','Pickup slot':'নেওয়ার সময়','🧮 Calculate required quantity':'🧮 প্রয়োজনীয় পরিমাণ হিসাব করুন','✅ Book & generate QR':'✅ বুক করুন ও QR বানান','📷 Ration pickup point':'📷 রেশন নেওয়ার জায়গা','Verify QR & give ration':'QR যাচাই করে রেশন দিন','🏢 Headquarter / Admin dashboard':'🏢 প্রধান কার্যালয় / অ্যাডমিন ড্যাশবোর্ড' },
+  hinglish: { 'Smart Subsidy & Supplement Distribution System':'Smart Subsidy aur Supplement Distribution System','📝 Book your supplement':'📝 Apna supplement book karo','Farmer ID (one booking per ID)':'Farmer ID (ek ID par ek booking)','Land size (acres)':'Zameen kitni hai (acre)','Crop type':'Crop ka type','Season':'Season / Mausam','Pickup slot':'Lene ka time (slot)','🧮 Calculate required quantity':'🧮 Kitna chahiye, calculate karo','✅ Book & generate QR':'✅ Book karo aur QR banao','📷 Ration pickup point':'📷 Ration lene ki jagah','Verify QR & give ration':'QR check karke ration do','🏢 Headquarter / Admin dashboard':'🏢 Headquarter / Admin dashboard' }
+};
+const originalTexts = [];
+document.querySelectorAll('h1,h2,h3,p,label,button,small').forEach(el => { if (el.childNodes.length && el.childNodes[0].nodeType===3 && el.childNodes[0].textContent.trim()) originalTexts.push([el, el.childNodes[0].textContent]); });
+const langBar = document.createElement('div'); langBar.className='lang-bar';
+langBar.innerHTML = '🌐 <select id="langSelect"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="hinglish">Hinglish</option></select>';
+document.body.appendChild(langBar);
+document.getElementById('langSelect').addEventListener('change', e => {
+  currentLang = e.target.value;
+  originalTexts.forEach(([el, original]) => { const key = original.trim(); el.childNodes[0].textContent = (translations[currentLang] && translations[currentLang][key]) || original; });
+});
+
+// Assistant chatbot - simple rule based answers
+const chatAnswers = {
+  en: { hello:'Hello farmer friend! Ask me how to book, QR use, quantity, slot or pickup.', book:'To book: enter Farmer ID, land size, crop, season and pickup slot, then press Book & generate QR. One Farmer ID can book only once.', qr:'After booking you get a QR code. Show it at the ration pickup point. Staff scans it and gives exactly the quantity written in the QR. It works only once.', quantity:'Quantity is calculated from land size, crop type and season. Example: 2 acres wheat in kharif is about 110 kg.', slot:'Choose a pickup slot like 09:00-11:00 so everyone does not come at the same time. Come in your slot time.', pickup:'At pickup, show your QR code or booking code. Staff will verify and give your ration.', fallback:'I can help with booking, QR, quantity, slot and pickup. Please ask in simple words.' },
+  hi: { hello:'नमस्ते किसान भाई! बुकिंग, QR, मात्रा, समय या राशन लेने के बारे में पूछें।', book:'बुकिंग के लिए किसान ID, जमीन, फसल, मौसम और समय भरें, फिर बुक करें बटन दबाएं। एक ID पर एक ही बुकिंग होगी।', qr:'बुकिंग के बाद QR कोड मिलेगा। राशन लेने की जगह पर दिखाएं। कर्मचारी स्कैन करके QR में लिखी मात्रा ही देगा। यह एक बार ही चलेगा।', quantity:'मात्रा जमीन, फसल और मौसम से निकलती है। जैसे 2 एकड़ गेहूं खरीफ में लगभग 110 kg।', slot:'09:00-11:00 जैसा समय चुनें ताकि सब एक साथ न आएं। अपने समय पर आएं।', pickup:'राशन लेते समय QR कोड या बुकिंग कोड दिखाएं। कर्मचारी जांच करके राशन देगा।', fallback:'मैं बुकिंग, QR, मात्रा, समय और राशन के बारे में बता सकता हूं। सरल शब्दों में पूछें।' },
+  bn: { hello:'নমস্কার কৃষক বন্ধু! বুকিং, QR, পরিমাণ, সময় বা রেশন নেওয়া সম্পর্কে জিজ্ঞাসা করুন।', book:'বুকিংয়ের জন্য কৃষক ID, জমি, ফসল, মরসুম ও সময় দিন, তারপর বুক বোতাম টিপুন। এক ID-তে এক বুকিং।', qr:'বুকিংয়ের পর QR কোড পাবেন। রেশন নেওয়ার জায়গায় দেখান। কর্মী স্ক্যান করে QR-এ লেখা পরিমাণই দেবেন। এটি একবারই চলবে।', quantity:'পরিমাণ জমি, ফসল ও মরসুম থেকে হিসাব হয়। যেমন 2 একর গম খরিফে প্রায় 110 kg।', slot:'09:00-11:00-এর মতো সময় বেছে নিন যাতে সবাই একসাথে না আসে। নিজের সময়ে আসুন।', pickup:'রেশন নেওয়ার সময় QR কোড বা বুকিং কোড দেখান। কর্মী যাচাই করে রেশন দেবেন।', fallback:'আমি বুকিং, QR, পরিমাণ, সময় ও রেশন সম্পর্কে বলতে পারি। সহজ কথায় জিজ্ঞাসা করুন।' },
+  hinglish: { hello:'Namaste kisan bhai! Booking, QR, quantity, slot ya pickup ke baare me puchho.', book:'Booking ke liye Farmer ID, zameen, crop, season aur slot bharo, phir Book button dabao. Ek ID par ek hi booking hogi.', qr:'Booking ke baad QR code milega. Ration lene ki jagah par dikhao. Staff scan karke QR me likhi quantity hi dega. Ye ek baar hi chalega.', quantity:'Quantity zameen, crop aur season se nikalti hai. Jaise 2 acre gehu kharif me lagbhag 110 kg.', slot:'09:00-11:00 jaisa slot chuno taaki sab ek saath na aaye. Apne time par aao.', pickup:'Ration lete time QR code ya booking code dikhao. Staff check karke ration dega.', fallback:'Main booking, QR, quantity, slot aur pickup ke baare me bata sakta hu. Simple words me puchho.' }
+};
+const chatFab = document.createElement('button'); chatFab.className='chat-fab'; chatFab.textContent='💬'; document.body.appendChild(chatFab);
+const chatPanel = document.createElement('div'); chatPanel.className='chat-panel';
+chatPanel.innerHTML = '<div class="chat-head">🤖 Farmer Assistant</div><div class="chat-body" id="chatBody"></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Type your question..."><button>Send</button></form>';
+document.body.appendChild(chatPanel);
+function addChat(text, who) { const d=document.createElement('div'); d.className='chat-msg '+who; d.textContent=text; const b=document.getElementById('chatBody'); b.appendChild(d); b.scrollTop=b.scrollHeight; }
+chatFab.addEventListener('click', () => { chatPanel.classList.toggle('open'); if (!document.getElementById('chatBody').children.length) addChat(chatAnswers[currentLang].hello,'bot'); });
+document.getElementById('chatForm').addEventListener('submit', e => {
+  e.preventDefault(); const input=document.getElementById('chatInput'); const q=input.value.trim(); if(!q) return;
+  addChat(q,'user'); input.value=''; const s=q.toLowerCase(); const a=chatAnswers[currentLang];
+  let reply=a.fallback;
+  if (/qr|code|कोड|কোড/.test(s)) reply=a.qr;
+  else if (/book|बुक|বুক/.test(s)) reply=a.book;
+  else if (/quantity|kg|how much|मात्रा|পরিমাণ|kitna/.test(s)) reply=a.quantity;
+  else if (/slot|time|समय|সময়/.test(s)) reply=a.slot;
+  else if (/pickup|ration|राशन|রেশন/.test(s)) reply=a.pickup;
+  else if (/hi|hello|namaste|नमस्ते|নমস্কার/.test(s)) reply=a.hello;
+  setTimeout(() => addChat(reply,'bot'), 350);
+});
